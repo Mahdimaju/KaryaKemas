@@ -1,26 +1,229 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --kraft-bg: #F7F5F0;
+  --kraft-recess: #EFECE4;
+  --surface-white: #FFFFFF;
+  --border-sharp: #D6CFC3;
+  --border-control: #787269;
+  --charcoal-ink: #181A1B;
+  --stone-muted: #64605A;
+  --terracotta: #C85A17;
+  --terracotta-ink: #A3440B;
+  --terracotta-soft: #FCEFE6;
+  --terracotta-on: #FFFFFF;
+  --emerald-safe: #137A55;
+  --emerald-soft: #E6F4EE;
+  --crimson-alert: #B91C1C;
+  --crimson-soft: #FDECEC;
+  --stamp-shadow: #181A1B;
+}
+
+[data-theme="dark"] {
+  --kraft-bg: #181A1B;
+  --kraft-recess: #121415;
+  --surface-white: #222527;
+  --border-sharp: #393E41;
+  --border-control: #8F887D;
+  --charcoal-ink: #F7F5F0;
+  --stone-muted: #C2BCB2;
+  --terracotta: #E87A35;
+  --terracotta-ink: #E87A35;
+  --terracotta-soft: #362216;
+  --terracotta-on: #181A1B;
+  --emerald-safe: #52D19E;
+  --emerald-soft: #132D23;
+  --crimson-alert: #F87171;
+  --crimson-soft: #361A1A;
+  --stamp-shadow: #000000;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-kraft-bg: var(--kraft-bg);
+  --color-kraft-recess: var(--kraft-recess);
+  --color-surface: var(--surface-white);
+  --color-border-sharp: var(--border-sharp);
+  --color-border-control: var(--border-control);
+  --color-ink: var(--charcoal-ink);
+  --color-muted: var(--stone-muted);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-ink: var(--terracotta-ink);
+  --color-terracotta-soft: var(--terracotta-soft);
+  --color-terracotta-on: var(--terracotta-on);
+  --color-emerald-safe: var(--emerald-safe);
+  --color-emerald-soft: var(--emerald-soft);
+  --color-crimson-alert: var(--crimson-alert);
+  --color-crimson-soft: var(--crimson-soft);
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background-color: var(--kraft-bg);
+    color: var(--charcoal-ink);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--kraft-bg);
+    color: var(--charcoal-ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  /* Restore pointer affordance after Tailwind preflight reset (R-39) */
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  label:has(> input[type="checkbox"], > input[type="radio"]),
+  [role="button"],
+  [role="link"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  [role="switch"],
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="file"],
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  input[type="range"] {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--terracotta-ink);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.skip-link {
+  position: absolute;
+  top: -48px;
+  left: 12px;
+  z-index: 100;
+  background: var(--charcoal-ink);
+  color: var(--kraft-bg);
+  padding: 10px 16px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  border: 2px solid var(--terracotta);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Die-cut packaging ledger surface: crisp folds, no mushy floating blur */
+.die-sheet {
+  background-color: var(--surface-white);
+  border: 1.5px solid var(--border-sharp);
+  border-radius: 2px;
+}
+
+.die-sheet-strong {
+  background-color: var(--surface-white);
+  border: 2px solid var(--charcoal-ink);
+  border-radius: 2px;
+}
+
+/* Mechanical ink-press button elevation */
+.stamp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1.125rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  border: 2px solid var(--charcoal-ink);
+  border-radius: 3px;
+  box-shadow: 3px 3px 0 0 var(--stamp-shadow);
+  transition: transform 110ms ease, box-shadow 110ms ease, background-color 110ms ease;
+}
+
+.stamp-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 0 var(--stamp-shadow);
+}
+
+.stamp-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 0 var(--stamp-shadow);
+}
+
+.stamp-btn:disabled {
+  opacity: 0.5;
+  box-shadow: none;
+}
+
+.stamp-btn-primary {
+  background-color: var(--charcoal-ink);
+  color: var(--kraft-bg);
+}
+
+.stamp-btn-terracotta {
+  background-color: var(--terracotta-ink);
+  color: var(--terracotta-on);
+  border-color: var(--charcoal-ink);
+}
+
+.stamp-btn-surface {
+  background-color: var(--surface-white);
+  color: var(--charcoal-ink);
+}
+
+.stamp-btn-danger {
+  background-color: var(--crimson-alert);
+  color: #FFFFFF;
+}
+
+/* Die-cut perforation tear-line seam */
+.perforation-x {
+  border-top: 1.5px dashed var(--border-control);
+}
+
+.ledger-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.spec-input {
+  min-height: 44px;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--surface-white);
+  color: var(--charcoal-ink);
+  border: 1.5px solid var(--border-control);
+  border-radius: 2px;
+  font-size: 0.9375rem;
+}
+
+.spec-input:focus {
+  border-color: var(--terracotta-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
