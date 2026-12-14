@@ -1,8 +1,13 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import PublicApproveClient from "@/components/PublicApproveClient";
 import { ErrorState, LoadingSheet } from "@/components/StateViews";
 import { readStore } from "@/lib/store";
+
+export const metadata: Metadata = {
+  title: "Persetujuan Desain Final Klien",
+};
 
 async function ApproveLoader({
   params,
@@ -15,7 +20,14 @@ async function ApproveLoader({
 
   if (!approval) {
     return (
-      <div className="min-h-dvh bg-kraft-bg p-6 max-w-2xl mx-auto flex flex-col justify-center gap-4">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="min-h-dvh bg-kraft-bg p-6 max-w-2xl mx-auto flex flex-col justify-center gap-4"
+      >
+        <h1 className="text-2xl font-extrabold text-ink">
+          Persetujuan Desain Final KaryaKemas
+        </h1>
         <ErrorState
           title="Tautan persetujuan desain tidak ditemukan"
           detail={`Token "${token}" tidak cocok dengan SPK aktif mana pun. Periksa kembali tautan dari tim Sales B2B KaryaKemas Supply.`}
@@ -25,7 +37,7 @@ async function ApproveLoader({
             Kembali ke Halaman Awal
           </Link>
         </div>
-      </div>
+      </main>
     );
   }
 
