@@ -173,10 +173,14 @@ function PackagingFallbackSvg({
 export default function PackagingStage3D() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeId, setActiveId] = useState<SpecimenInfo["id"]>("cup");
-  const [isPaused, setIsPaused] = useState(false);
+  const [isPaused, setIsPaused] = useState(() =>
+    typeof window !== "undefined"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      : false,
+  );
   const [webglFailed, setWebglFailed] = useState(false);
 
-  const isPausedRef = useRef(false);
+  const isPausedRef = useRef(isPaused);
   const manualYawRef = useRef(0);
   const activeIdRef = useRef<SpecimenInfo["id"]>("cup");
 
@@ -190,19 +194,24 @@ export default function PackagingStage3D() {
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (media.matches) {
-      setIsPaused(true);
-      isPausedRef.current = true;
-    }
+    const onMotionChange = (e: MediaQueryListEvent) => {
+      setIsPaused(e.matches);
+      isPausedRef.current = e.matches;
+    };
+    media.addEventListener("change", onMotionChange);
 
     const host = containerRef.current;
-    if (!host) return;
+    if (!host) {
+      media.removeEventListener("change", onMotionChange);
+      return;
+    }
 
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
     } catch {
-      setWebglFailed(true);
+      media.removeEventListener("change", onMotionChange);
+      queueMicrotask(() => setWebglFailed(true));
       return;
     }
 
@@ -462,6 +471,7 @@ export default function PackagingStage3D() {
     rafId = requestAnimationFrame(tick);
 
     return () => {
+      media.removeEventListener("change", onMotionChange);
       cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
       dom.removeEventListener("pointerdown", onPointerDown);
